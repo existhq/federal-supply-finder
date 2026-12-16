@@ -1,0 +1,15 @@
+{
+  "_comment": "Public pages use the owner's legal name until 'Lakeline Sourcing' is filed as an assumed name in Cook County (Illinois Assumed Business Name Act); then set brand to brand_after_filing. Empty links render as 'opening soon'.",
+  "brand": "Pietro Scalia",
+  "legal_name": "Pietro Scalia",
+  "contact_email": "",
+  "city": "Chicago, Illinois",
+  "payment_links": {
+    "brief_monthly": "",
+    "bid_support": ""
+  },
+  "customer_portal": "",
+  "free_signup": "subscribe.html",
+  "base_url": "https://existhq.github.io/federal-supply-finder",
+  "brand_after_filing": "Lakeline Sourcing"
+}
