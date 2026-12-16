@@ -124,7 +124,7 @@ def build(cfg, sample_md=None, opportunities=None):
 """)
     pages["privacy.html"] = page(cfg, "Privacy", """
 <section><div class="wrap"><h1>Privacy</h1>
-<p>We collect only what we need to deliver what you buy: your name, email address, the edition you choose and any solicitation you send us. Card details are handled by our payment processor and never reach us. We do not sell or share your information. """ + ("This site counts page views with a cookie-free analytics service that stores no personal data and does not track you across sites." if (cfg.get("goatcounter_code") or cfg.get("cloudflare_beacon_token")) else "This site uses no tracking cookies or analytics scripts.") + """</p></div></section>
+<p>We collect only what we need to deliver what you buy: your name, email address, the edition you choose and any solicitation you send us. Card details are handled by our payment processor and never reach us. We do not sell or share your information. """ + ("This site counts page views with Cloudflare Web Analytics, which sets no cookies and does not track you across sites." if (cfg.get("goatcounter_code") or cfg.get("cloudflare_beacon_token")) else "This site uses no tracking cookies or analytics scripts.") + """</p></div></section>
 """)
     pages["finder.html"] = finder_page(cfg, opportunities or [])
     pages["guide.html"] = guide_page(cfg)
