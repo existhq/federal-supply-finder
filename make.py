@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "site"))
 import build  # noqa: E402
 from screen import qualify, sam_extract  # noqa: E402
+import seo  # noqa: E402
 
 
 def screened(extract=None, today=None):
@@ -72,9 +73,15 @@ def main():
     dist = build.DIST
     (dist / "feed.xml").write_text(feed(cfg, opps, now), encoding="utf-8")
     (dist / "subscribe.html").write_text(subscribe_page(cfg), encoding="utf-8")
-    sm = dist / "sitemap.xml"
-    if sm.exists():
-        sm.write_text(sm.read_text().replace("</urlset>", f"<url><loc>{cfg['base_url'].rstrip('/')}/subscribe.html</loc></url></urlset>"))
+    for name, text in seo.category_pages(cfg, build.finder_rows(opps, today=now.date()), build.page).items():
+        (dist / name).write_text(text, encoding="utf-8")
+    seo.decorate(cfg, dist)
+    base = cfg["base_url"].rstrip("/")
+    day = now.strftime("%Y-%m-%d")
+    urls = "".join(f"<url><loc>{base}/{'' if p.name == 'index.html' else p.name}</loc><lastmod>{day}</lastmod></url>"
+                   for p in sorted(dist.glob("*.html")) if p.name != "welcome.html")
+    (dist / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>'
+                                      f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
     (dist / ".nojekyll").write_text("")
     build.check(dist)
     print(f"scanned {scanned} open notices, published {len(opps)}")

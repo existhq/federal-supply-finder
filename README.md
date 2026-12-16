@@ -10,3 +10,6 @@ Live site: https://existhq.github.io/federal-supply-finder/
 - `.github/workflows/publish.yml` runs it daily and publishes to the `gh-pages` branch.
 
 This repository holds only the public website. It contains no accounts, keys or personal data.
+
+Browse by category: https://existhq.github.io/federal-supply-finder/categories.html ·
+Free daily feed: https://existhq.github.io/federal-supply-finder/feed.xml

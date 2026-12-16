@@ -37,7 +37,7 @@ def page(cfg, title, body, path="/", desc="Federal supply opportunities for smal
 <meta name="description" content="{html.escape(desc)}">
 <link rel="stylesheet" href="style.css"></head><body>
 <header><div class="wrap"><a class="logo" href="index.html">{html.escape(first)} <span>{html.escape(rest)}</span> <small class="tag">Federal supply research</small></a>
-<nav><a href="finder.html">Free finder</a><a href="guide.html">Guide</a><a href="briefs.html">Bid Briefs</a><a href="bid-support.html">Bid Support</a><a href="about.html">About</a></nav></div></header>
+<nav><a href="finder.html">Free finder</a><a href="categories.html">Categories</a><a href="subscribe.html">Free list</a><a href="guide.html">Guide</a><a href="briefs.html">Bid Briefs</a><a href="bid-support.html">Bid Support</a><a href="about.html">About</a></nav></div></header>
 {body}
 <footer><div class="wrap"><p>&copy; 2026 {legal} &middot; {html.escape(cfg["city"])} {("&middot; " + contact) if contact else ""}</p>
 <p><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a>{portal}</p></div></footer></body></html>
