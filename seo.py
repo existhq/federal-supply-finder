@@ -2,6 +2,7 @@
 
 Everything optional is driven by site/config.json and stays off when empty:
   goatcounter_code          -> privacy-friendly, cookie-free page counts (goatcounter.com, free)
+  cloudflare_beacon_token   -> Cloudflare Web Analytics, free and cookie-free (alternative to GoatCounter)
   google_site_verification  -> Search Console ownership meta tag
 """
 import html
@@ -50,6 +51,10 @@ def head_tags(cfg, name, title, desc):
     if cfg.get("goatcounter_code"):
         code = re.sub(r"[^a-z0-9-]", "", cfg["goatcounter_code"].lower())
         tags.append(f'<script data-goatcounter="https://{code}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
+    if cfg.get("cloudflare_beacon_token"):
+        tok = re.sub(r"[^a-f0-9]", "", cfg["cloudflare_beacon_token"].lower())
+        tags.append('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+                    f"data-cf-beacon='{{\"token\": \"{tok}\"}}'></script>")
     if name == "index.html":
         tags.append('<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"'
                     + html.escape(cfg["brand"]) + ' federal supply finder","url":"' + html.escape(base + "/") + '"}</script>')
