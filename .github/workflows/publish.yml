@@ -32,3 +32,11 @@ jobs:
           git add -A
           git commit -qm "Daily refresh $(date -u +%Y-%m-%d)"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+      - name: Verify the public site answers
+        run: |
+          sleep 90
+          for p in "" finder.html feed.xml subscribe.html; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://existhq.github.io/federal-supply-finder/$p")
+            echo "$p -> $code"; test "$code" = 200
+          done
+          curl -s https://existhq.github.io/federal-supply-finder/finder.html | grep -o "[0-9]* open federal solicitations" | head -1
