@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /welcome.html
+Sitemap: https://existhq.github.io/federal-supply-finder/sitemap.xml
